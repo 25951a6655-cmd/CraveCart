@@ -72,10 +72,14 @@ export default function App() {
   // LOAD MENU AND ORDERS
   async function loadData() {
     try {
-      const [m, o] = await Promise.all([request("/menu"), request("/orders")]);
+      const [m, o] = await Promise.all([
+        request("/api/menu"),
+        request("/api/orders")
+      ]);
 
       setMenu(m);
       setOrders(o);
+
     } catch (error) {
       setMessage(`${error.message}. Make sure backend is running.`);
     } finally {
